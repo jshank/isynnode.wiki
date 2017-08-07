@@ -24,16 +24,7 @@ Universal Devices ISY platform.
 1. If you have multiple thermostats, make note of which number corresponds to which thermostat at the top of the page
 2. Create state variables in the UD Admin Console for each of the fields you want to capture (temp, humidity, etc). Reference the config.json file for names.
 3. Edit config.json and setup the variables to match your UD Admin Console:
-```javascript
-{
-       "isy": {
-           "0": { // thermostat number if you have multiples (see the node web page after you have authenticated for a list of which thermostat number is which location
-               "temperature": { // temperature will be stored in this variable
-                   "type": 2, // Type 1 for integer or 2 for state (you can only trigger isy programs on state)
-                   "num": 6 // The variable ID (not name) from the variables tab in UD Admin Console
-               },
-<snip>
-```
+![screen shots of config.json and UD admin console](https://github.com/jshank/isynnode/raw/master/isynnode%20variables.png)
 4. At the bottom of config.json, enter the credentials for your isy
 5. Copy the modified config.json file into the docker container `docker cp nodeapp/config.json isynest_isynest_1:/usr/src/app/config.json`
 6. Reload the configuration file by going to`http://<docker host ip>:8881/reconfig`
